@@ -1,0 +1,49 @@
+name: voiceitt_conversation
+
+# Integration test for examples/voice_agent.py, the full round trip in audio.
+#
+# The harness synthesizes the user's speech (Kokoro) and transcribes the bot's spoken
+# replies (Moonshine), both locally. The bot's real VAD, Voiceitt STT, LLM and TTS run.
+# The synthetic voice is typical speech: this checks the integration, not accuracy on
+# atypical speech.
+#
+# Run it (two terminals, in pipecat-voiceitt/):
+#
+#   uv run --extra eval examples/voice_agent.py                           # 1: the agent
+#   uv run --extra eval pipecat eval run evals/voiceitt_conversation.yaml -v   # 2: this scenario
+#
+# The first run downloads the local speech models. The agent's LLM and TTS and the judge use
+# OpenAI (your own OPENAI_API_KEY).
+
+user:
+  modality: audio
+  speech:
+    service: kokoro
+    voice: af_heart
+    sample_rate: 16000
+
+judge:
+  modality: audio
+  transcription:
+    service: moonshine
+    model: small-streaming
+  eval:
+    service: openai
+    model: gpt-4.1
+
+scenarios:
+  - name: greeting_and_question
+    turns:
+      - expect:
+          - event: response
+            eval: "the bot opens the conversation (a greeting, an introduction, or an offer to help)"
+
+      - user: "What is the capital of France?"
+        expect:
+          - event: response
+            eval: "the bot says the capital of France is Paris"
+
+      - user: "Thank you. Please remind me to call my doctor tomorrow."
+        expect:
+          - event: response
+            eval: "the bot acknowledges the request about calling the doctor"
