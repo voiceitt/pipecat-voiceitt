@@ -60,13 +60,10 @@ packages = ["src/pipecat_voiceitt"]
 
 [tool.uv]
 # Supply-chain guard: ignore releases younger than a week. pipecat-ai 1.18.0 (2026-12-05) is the
-# version this integration was built and tested against, so it is allowed explicitly.
+# version this integration was built and tested against, so it is allowed explicitly, as is our
+# own SDK `voiceitt` 0.1.0 (2026-12-18).
 exclude-newer = "7 days"
-exclude-newer-package = { pipecat-ai = "2026-12-06T00:00:00Z" }
-
-[tool.uv.sources]
-# Until `voiceitt` is on PyPI, use the SDK from the sibling folder.
-voiceitt = { path = "../voiceitt", editable = true }
+exclude-newer-package = { pipecat-ai = "2026-12-06T00:00:00Z", voiceitt = "2026-12-19T00:00:00Z" }
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
