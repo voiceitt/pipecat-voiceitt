@@ -177,7 +177,7 @@ async def on_connection_error(stt, message):
 
 ### Transcription (Voiceitt only)
 
-[`examples/bot.py`](examples/bot.py) streams your microphone to Voiceitt and prints interim and
+[`examples/bot.py`](https://github.com/voiceitt/pipecat-voiceitt/blob/main/examples/bot.py) streams your microphone to Voiceitt and prints interim and
 final transcripts in the terminal: WebRTC or WebSocket transport, Silero VAD, Voiceitt STT. It needs only
 your Voiceitt credentials.
 
@@ -197,7 +197,7 @@ sends microphone audio to this local process, which streams it to Voiceitt.
 
 Voiceitt handles speech-to-text. A voice agent that talks back also needs an LLM and a TTS
 service, from any provider Pipecat supports.
-[`examples/voice_agent.py`](examples/voice_agent.py) uses OpenAI for both, so it also needs your
+[`examples/voice_agent.py`](https://github.com/voiceitt/pipecat-voiceitt/blob/main/examples/voice_agent.py) uses OpenAI for both, so it also needs your
 own `OPENAI_API_KEY` (not issued by Voiceitt).
 
 ```bash
@@ -234,4 +234,4 @@ credentials.
 
 ## License
 
-BSD 2-Clause. See [LICENSE](LICENSE).
+BSD 2-Clause. See [LICENSE](https://github.com/voiceitt/pipecat-voiceitt/blob/main/LICENSE).

@@ -58,6 +58,9 @@ path = "src/pipecat_voiceitt/version.py"
 [tool.hatch.build.targets.wheel]
 packages = ["src/pipecat_voiceitt"]
 
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/evals", "/README.md", "/LICENSE", "/CHANGELOG.md", "/.env.example"]
+
 [tool.uv]
 # Supply-chain guard: ignore releases younger than a week. pipecat-ai 1.18.0 (2026-12-05) is the
 # version this integration was built and tested against, so it is allowed explicitly, as is our
