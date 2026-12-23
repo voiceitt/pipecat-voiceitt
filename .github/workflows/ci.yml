@@ -45,6 +45,7 @@ jobs:
       - name: Upgrade pipecat-ai and voiceitt
         run: |
           cutoff=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
-          uv pip install --upgrade --exclude-newer "$cutoff" "pipecat-ai<2" "voiceitt<0.2"
+          # --no-config: pyproject.toml pins pipecat-ai to the tested release by date.
+          uv pip install --no-config --upgrade --exclude-newer "$cutoff" --exclude-newer-package "voiceitt=$(date -u +%Y-%m-%dT%H:%M:%SZ)" "pipecat-ai<2" "voiceitt<0.2"
           uv pip show pipecat-ai voiceitt | grep -E '^(Name|Version)'
       - run: uv run --no-sync pytest
